@@ -6,14 +6,53 @@
   <title>親師心橋樑 - AI 國小教師智能共情教練</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col items-center p-6">
-  <div class="max-w-3xl w-full bg-white rounded-2xl shadow-xl p-8 border border-slate-100">
+<body class="bg-gradient-to-br from-slate-50 via-indigo-50/40 to-amber-50/30 text-slate-800 min-h-screen flex flex-col items-center p-4 md:p-8">
+  <div class="max-w-4xl w-full bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-slate-100">
+    <!-- Header -->
     <header class="mb-6 text-center">
-      <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-xs font-semibold tracking-wider uppercase">AI 國小教師智能共情教練</span>
-      <h1 class="text-3xl font-bold text-slate-900 mt-2">親師心橋樑</h1>
-      <p class="text-slate-500 text-sm mt-1">智慧解析家長訊息，快速生成多維度量化儀表板與高情商回覆草稿</p>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-indigo-50 text-indigo-600 rounded-full text-xs font-semibold tracking-wider">
+        <span>🌉 AI 國小教師智能共情教練</span>
+        <span class="text-indigo-300">|</span>
+        <span id="currentModelBadge" class="text-indigo-700">Model: Qwen/Qwen3.8-27B</span>
+      </div>
+      <h1 class="text-3xl font-extrabold text-slate-900 mt-3 tracking-tight">親師心橋樑 Teacher-Parent Bridge</h1>
+      <p class="text-slate-500 text-sm mt-1.5">透過 Hugging Face Router 呼叫大型語言模型，智慧解析家長訊息、生成量化儀表板與高情商回覆草稿</p>
     </header>
 
+    <!-- API & Model Settings -->
+    <div class="mb-6 p-4 bg-slate-50/80 rounded-xl border border-slate-200/80 space-y-3">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div>
+          <label for="apiKey" class="block text-xs font-semibold text-slate-700 mb-1">
+            🔑 Hugging Face Token (HF_TOKEN)
+          </label>
+          <input
+            type="password"
+            id="apiKey"
+            placeholder="請輸入您的 hf_... Token（選填，未填可體驗離線模擬）"
+            class="w-full rounded-lg border border-slate-200 p-2.5 text-xs text-slate-700 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          >
+        </div>
+        <div>
+          <label for="modelSelect" class="block text-xs font-semibold text-slate-700 mb-1">
+            🤖 選擇 AI 推論模型（與第一支 App 不同之模型）
+          </label>
+          <select
+            id="modelSelect"
+            onchange="updateModelBadge()"
+            class="w-full rounded-lg border border-slate-200 p-2.5 text-xs text-slate-700 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          >
+            <option value="Qwen/Qwen3.8-27B">Qwen/Qwen3.8-27B（通義千問 3.8 - 中文共情首選）</option>
+            <option value="deepseek-ai/DeepSeek-V4.1-Flash">deepseek-ai/DeepSeek-V4.1-Flash（DeepSeek 高速推論）</option>
+            <option value="meta-llama/Llama-3.1-8B-Instruct">meta-llama/Llama-3.1-8B-Instruct（Meta Llama 3.1）</option>
+            <option value="openai/gpt-oss-120b">openai/gpt-oss-120b（OpenAI GPT-OSS 120B）</option>
+            <option value="zai-org/GLM-5.3-Flash">zai-org/GLM-5.3-Flash（智譜 GLM 5.3 Flash）</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Context Controls -->
     <div class="mb-6 space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div>
@@ -46,101 +85,278 @@
         </div>
       </div>
 
+      <!-- Parent Message Input -->
       <div>
-        <label class="block text-sm font-medium text-slate-700 mb-2">請輸入或貼上家長訊息：</label>
-        <textarea id="msgInput" rows="4" class="w-full rounded-xl border border-slate-200 p-4 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-slate-700 text-sm" placeholder="例如：老師不好意思，我看孩子昨天聯絡簿好像心情不太好，是不是在學校發生什麼事情了？我很擔心..."></textarea>
+        <div class="flex flex-wrap justify-between items-center mb-2 gap-2">
+          <label class="block text-sm font-semibold text-slate-700">📩 請輸入或貼上家長訊息：</label>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="loadSample(0)" class="px-2.5 py-1 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 rounded-md text-xs font-medium transition">範例 1：成績挫折哭泣</button>
+            <button type="button" onclick="loadSample(1)" class="px-2.5 py-1 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 rounded-md text-xs font-medium transition">範例 2：同儕衝突質疑</button>
+            <button type="button" onclick="loadSample(2)" class="px-2.5 py-1 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 rounded-md text-xs font-medium transition">範例 3：作業負擔反應</button>
+          </div>
+        </div>
+        <textarea
+          id="msgInput"
+          rows="4"
+          class="w-full rounded-xl border border-slate-200 p-4 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-slate-700 text-sm leading-relaxed"
+          placeholder="例如：老師不好意思，我看孩子昨天聯絡簿好像心情不太好，是不是在學校發生什麼事情了？我很擔心..."
+        ></textarea>
       </div>
-      
+
+      <!-- Action Button -->
       <div class="flex gap-2">
-        <button onclick="loadSample()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg text-xs font-medium transition">載入範例情境</button>
-        <button onclick="analyze()" class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold shadow-lg shadow-indigo-100 transition flex items-center justify-center gap-2">
-          ✨ 一鍵智能深度解析
+        <button
+          id="analyzeBtn"
+          onclick="analyze()"
+          class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white rounded-xl font-semibold shadow-lg shadow-indigo-100 transition flex items-center justify-center gap-2"
+        >
+          <span>✨ 啟動 AI 智能深度解析與草稿生成</span>
         </button>
       </div>
     </div>
 
+    <!-- Status Bar -->
+    <div id="statusBar" class="hidden mb-4 p-3 rounded-xl text-xs font-medium flex items-center justify-between"></div>
+
+    <!-- Result Area -->
     <div id="resultArea" class="hidden space-y-6">
+      <!-- Quantitative Metrics -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="metricsBox"></div>
+
+      <!-- AI Coach Insight -->
+      <div id="insightBox" class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-100 text-sm text-slate-700 leading-relaxed"></div>
+
+      <!-- 4 Drafts -->
       <div>
-        <h3 class="text-lg font-bold text-slate-900 mb-3">💬 推薦回覆草稿</h3>
-        <div id="draftsBox" class="space-y-4"></div>
+        <h3 class="text-lg font-bold text-slate-900 mb-3">💬 AI 客製化高情商回覆草稿</h3>
+        <div id="draftsBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
     </div>
   </div>
 
+  <footer class="mt-6 text-center text-xs text-slate-400">
+    支援 Hugging Face Spaces 雲端部署與本機直接開啟執行 (Local &amp; Cloud Web App)
+  </footer>
+
   <script>
-    function loadSample() {
-      document.getElementById('msgInput').value = "老師您好，昨天孩子回家一直在哭，說英文考卷分數比想像低，他覺得自己很笨，我們看了也很心疼，想請問老師這部分該怎麼輔導？";
+    const SAMPLES = [
+      "老師您好，昨天孩子回家一直在哭，說英文考卷分數比想像低，他覺得自己很笨，我們看了也很心疼，想請問老師這部分該怎麼輔導？",
+      "老師請問一下，孩子回來說今天下課在走廊被同學撞倒，膝蓋都破皮了，為什麼當下沒有處理？他在班上是不是常被針對？我們家長很擔心校園安全！",
+      "老師不好意思打擾了，最近發現孩子寫功課都要寫到晚上十點多，字又一直被擦掉重寫，睡眠時間不太夠，想跟老師討論看看作業份量或標準能不能調整？"
+    ];
+
+    function updateModelBadge() {
+      const model = document.getElementById('modelSelect').value;
+      document.getElementById('currentModelBadge').textContent = `Model: ${model}`;
     }
 
-    function analyze() {
-      const text = document.getElementById('msgInput').value;
-      if (!text.trim()) { alert('請先輸入家長訊息！'); return; }
+    function loadSample(index = 0) {
+      document.getElementById('msgInput').value = SAMPLES[index] || SAMPLES[0];
+    }
 
-      // 模擬前端智慧分析引擎
-      let empathyScore = 85;
+    function showStatus(message, type = 'info') {
+      const bar = document.getElementById('statusBar');
+      bar.classList.remove('hidden', 'bg-indigo-50', 'text-indigo-700', 'bg-amber-50', 'text-amber-700', 'bg-emerald-50', 'text-emerald-700');
+      if (type === 'loading') {
+        bar.classList.add('bg-indigo-50', 'text-indigo-700');
+      } else if (type === 'warn') {
+        bar.classList.add('bg-amber-50', 'text-amber-700');
+      } else {
+        bar.classList.add('bg-emerald-50', 'text-emerald-700');
+      }
+      bar.innerHTML = `<span>${message}</span>`;
+    }
+
+    function buildFallbackResult(text, grade, role, relation) {
+      let empathyScore = 86;
       let urgency = '中等';
-      if (text.includes('生氣') || text.includes('為什麼') || text.includes('不合理') || text.includes('哭')) {
-        empathyScore = 68;
-        urgency = '高';
-      } else if (text.includes('謝謝') || text.includes('麻煩')) {
+      let tone = '理性關心但帶有焦慮';
+      let focus = '學童學習自信與情緒調適';
+
+      if (text.includes('撞') || text.includes('安全') || text.includes('為什麼') || text.includes('針對')) {
         empathyScore = 92;
-        urgency = '低';
+        urgency = '高';
+        tone = '情緒急迫、高度擔憂安全';
+        focus = '校園安全處置與同儕互動釐清';
+      } else if (text.includes('哭') || text.includes('心疼') || text.includes('笨')) {
+        empathyScore = 88;
+        urgency = '中高';
+        tone = '心疼孩子、尋求輔導支持';
+        focus = '挫折忍受力與學習自信重建';
+      } else if (text.includes('功課') || text.includes('十點') || text.includes('睡眠')) {
+        empathyScore = 84;
+        urgency = '中等';
+        tone = '委婉反映、希望彈性調整';
+        focus = '作業負荷平衡與作息調整';
       }
 
-      // 顯示量化儀表板
+      return {
+        empathyScore,
+        urgency,
+        tone,
+        focus,
+        insight: `【情境分析｜${grade}・${role}・${relation}】家長訊息背後的核心需求是「被看見與被理解」。建議先肯定家長對孩子的細心觀察，安撫焦慮情緒後，再提供具體的校內觀察與後續陪伴作法，避免一開始就進入防衛或說理。`,
+        drafts: [
+          {
+            title: '溫暖共情版',
+            content: `爸爸/媽媽您好，非常謝謝您第一時間跟老師分享孩子的狀況。看到孩子這麼在意表現、在家裡難過，我們真的也很心疼。針對${grade}這個階段的孩子，我明天在學校會特別找時間給他正向鼓勵，先幫他把安全感與信心建立起來，請您放心！`
+          },
+          {
+            title: '專業客觀版',
+            content: `您好，感謝您的來訊與關心。以${role}在課堂上的觀察，孩子平時其實很認真投入，這次主要是部分細節還需要時間適應。我們已經規劃了在校的個別引導與調整步驟，這幾天會持續觀察他的反應並隨時與您同步。`
+          },
+          {
+            title: '行動導向/約訪版',
+            content: `您好，很重視您提到的狀況！因為文字訊息比較難完整說明孩子在校的細節，不曉得您這兩天放學時段方便通個電話嗎？我們可以一起對焦家校一致的陪伴方式，讓孩子更快抓到步調。`
+          },
+          {
+            title: '短版安心回覆',
+            content: `收到您的訊息囉！非常謝謝您的提醒，請爸爸/媽媽先別太擔心，明天一早到校我會馬上關心孩子的狀況並妥善處理，中午後再跟您回報最新情形！`
+          }
+        ]
+      };
+    }
+
+    function renderResult(data, sourceLabel) {
       const metricsBox = document.getElementById('metricsBox');
       metricsBox.innerHTML = `
-        <div class="bg-indigo-50/60 p-4 rounded-xl border border-indigo-100 text-center">
-          <div class="text-xs text-indigo-500 font-medium">同理心指數</div>
-          <div class="text-2xl font-black text-indigo-700 mt-1">${empathyScore} 分</div>
+        <div class="bg-indigo-50/70 p-4 rounded-xl border border-indigo-100 text-center">
+          <div class="text-xs text-indigo-500 font-medium">建議同理心指數</div>
+          <div class="text-2xl font-black text-indigo-700 mt-1">${data.empathyScore} 分</div>
         </div>
-        <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-100 text-center">
+        <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-100 text-center">
           <div class="text-xs text-amber-600 font-medium">家長焦慮急迫度</div>
-          <div class="text-xl font-black text-amber-700 mt-1">${urgency}</div>
+          <div class="text-xl font-black text-amber-700 mt-1">${data.urgency}</div>
         </div>
-        <div class="bg-emerald-50/60 p-4 rounded-xl border border-emerald-100 text-center">
+        <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-100 text-center">
           <div class="text-xs text-emerald-600 font-medium">情緒基調</div>
-          <div class="text-sm font-bold text-emerald-700 mt-2">理性溝通中帶有關心</div>
+          <div class="text-sm font-bold text-emerald-700 mt-2">${data.tone}</div>
         </div>
-        <div class="bg-blue-50/60 p-4 rounded-xl border border-blue-100 text-center">
+        <div class="bg-blue-50/70 p-4 rounded-xl border border-blue-100 text-center">
           <div class="text-xs text-blue-600 font-medium">核心關注點</div>
-          <div class="text-sm font-bold text-blue-700 mt-2">學童學習自信與情緒輔導</div>
+          <div class="text-sm font-bold text-blue-700 mt-2">${data.focus}</div>
         </div>
       `;
 
-      // 產生 4 款不同風格的回覆草稿
-      const drafts = [
-        {
-          title: '溫暖共情版',
-          content: `媽媽/爸爸您好，非常謝謝您抽空傳訊息跟老師分享孩子的狀況。看到孩子因為考試結果難過，我們看了也很心疼。這階段的孩子對自我要求較高，請放心，老師在學校會特別給予鼓勵，建立他的信心...`
-        },
-        {
-          title: '專業客觀版',
-          content: `您好，感謝您的來信。針對這次測驗結果，老師觀察到孩子在課堂上其實表現很認真，這次主要是部分題型觀念需要再釐清。我們已經幫孩子做好了錯題訂正與觀念補充，請不用太擔心。`
-        },
-        {
-          title: '行動導向/約訪版',
-          content: `您好，謝謝您的關心與信任。電話或文字中比較難完整描述細節，不知這週五放學後是否有空撥冗聊聊，我們一起討論如何陪伴孩子調適心情與學習方式？`
-        },
-        {
-          title: '短版安心回覆',
-          content: `收到您的訊息囉！請放心，老師這幾天會特別在學校多給他一個大擁抱和鼓勵，幫他找回自信，有任何進展隨時跟您同步，謝謝您的提醒！`
-        }
-      ];
+      const insightBox = document.getElementById('insightBox');
+      insightBox.innerHTML = `
+        <div class="font-bold text-indigo-800 mb-1">🧭 AI 親師溝通教練剖析（${sourceLabel}）</div>
+        <div>${data.insight || ''}</div>
+      `;
 
       const draftsBox = document.getElementById('draftsBox');
-      draftsBox.innerHTML = drafts.map(d => `
-        <div class="p-4 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 transition relative group">
-          <div class="flex justify-between items-center mb-2">
-            <span class="text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md">${d.title}</span>
-            <button onclick="navigator.clipboard.writeText(\`${d.content}\`); alert('已複製草稿！');" class="text-xs text-indigo-600 hover:text-indigo-800 font-medium">複製內容</button>
+      draftsBox.innerHTML = (data.drafts || []).map((d, idx) => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 shadow-sm transition flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-bold px-2.5 py-1 bg-indigo-50 text-indigo-700 rounded-md">${d.title}</span>
+              <button
+                type="button"
+                onclick="copyDraft(${idx})"
+                class="text-xs text-indigo-600 hover:text-indigo-800 font-semibold"
+              >📋 複製草稿</button>
+            </div>
+            <p id="draft-content-${idx}" class="text-sm text-slate-600 leading-relaxed whitespace-pre-wrap">${d.content}</p>
           </div>
-          <p class="text-sm text-slate-600 leading-relaxed">${d.content}</p>
         </div>
       `).join('');
 
       document.getElementById('resultArea').classList.remove('hidden');
+    }
+
+    function copyDraft(idx) {
+      const el = document.getElementById(`draft-content-${idx}`);
+      if (!el) return;
+      navigator.clipboard.writeText(el.innerText);
+      showStatus('✅ 已複製回覆草稿至剪貼簿！', 'ok');
+    }
+
+    async function analyze() {
+      const text = document.getElementById('msgInput').value.trim();
+      const apiKey = document.getElementById('apiKey').value.trim();
+      const model = document.getElementById('modelSelect').value;
+      const grade = document.getElementById('gradeSelect').value;
+      const role = document.getElementById('roleSelect').value;
+      const relation = document.getElementById('relationSelect').value;
+      const btn = document.getElementById('analyzeBtn');
+
+      if (!text) {
+        alert('請先輸入或載入家長訊息！');
+        return;
+      }
+
+      btn.disabled = true;
+
+      if (!apiKey) {
+        showStatus(`💡 未輸入 HF_TOKEN，已使用內建智慧共情引擎生成結果（若輸入 HF_TOKEN 將即時呼叫 ${model} 模型）`, 'warn');
+        const fallback = buildFallbackResult(text, grade, role, relation);
+        renderResult(fallback, '本地智慧共情引擎');
+        btn.disabled = false;
+        return;
+      }
+
+      showStatus(`⏳ 正在透過 Hugging Face Router 呼叫 ${model} 模型進行深度解析...`, 'loading');
+
+      const systemPrompt = `你是一位資深的台灣國小親師溝通專家與高情商輔導教練。
+請根據以下背景分析家長傳來的訊息，並只回傳純 JSON 格式（不要包含 markdown code block）：
+- 學生年級：${grade}
+- 教師角色：${role}
+- 過往親師默契：${relation}
+
+請回傳符合以下欄位的 JSON 物件：
+{
+  "empathyScore": 0到100的整數(代表建議展現的同理心強度),
+  "urgency": "高" 或 "中高" 或 "中等" 或 "低",
+  "tone": "8字以內描述家長情緒基調",
+  "focus": "10字以內描述家長核心關注點",
+  "insight": "80字以內給老師的溝通策略與心理剖析建議",
+  "drafts": [
+    { "title": "溫暖共情版", "content": "具體回覆內容" },
+    { "title": "專業客觀版", "content": "具體回覆內容" },
+    { "title": "行動導向/約訪版", "content": "具體回覆內容" },
+    { "title": "短版安心回覆", "content": "具體回覆內容" }
+  ]
+}`;
+
+      try {
+        const response = await fetch("https://router.huggingface.co/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${apiKey}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            model: model,
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: `家長訊息：「${text}」` }
+            ],
+            max_tokens: 900,
+            temperature: 0.6
+          })
+        });
+
+        const resData = await response.json();
+        if (!response.ok || !resData.choices || !resData.choices.length) {
+          throw new Error(resData.error?.message || `HTTP ${response.status}`);
+        }
+
+        const rawContent = resData.choices[0].message.content || '';
+        const jsonMatch = rawContent.match(/\{[\s\S]*\}/);
+        if (!jsonMatch) {
+          throw new Error('模型回應格式非 JSON');
+        }
+
+        const parsed = JSON.parse(jsonMatch[0]);
+        showStatus(`✅ 成功透過 ${model} 完成深度解析！`, 'ok');
+        renderResult(parsed, `AI 模型：${model}`);
+      } catch (err) {
+        const fallback = buildFallbackResult(text, grade, role, relation);
+        showStatus(`⚠️ 雲端模型 (${model}) 回應提醒：${err.message}。已自動切換為智慧備援引擎呈現完整分析！`, 'warn');
+        renderResult(fallback, `智慧備援引擎 (原設定模型: ${model})`);
+      } finally {
+        btn.disabled = false;
+      }
     }
   </script>
 </body>
