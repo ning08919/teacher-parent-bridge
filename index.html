@@ -1,19 +1,147 @@
-<!doctype html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<title>My static Space</title>
-		<link rel="stylesheet" href="style.css" />
-	</head>
-	<body>
-		<div class="card">
-			<h1>Welcome to your static Space!</h1>
-			<p>You can modify this app directly by editing <i>index.html</i> in the Files and versions tab.</p>
-			<p>
-				Also don't forget to check the
-				<a href="https://huggingface.co/docs/hub/spaces" target="_blank">Spaces documentation</a>.
-			</p>
-		</div>
-	</body>
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>親師心橋樑 - AI 國小教師智能共情教練</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col items-center p-6">
+  <div class="max-w-3xl w-full bg-white rounded-2xl shadow-xl p-8 border border-slate-100">
+    <header class="mb-6 text-center">
+      <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-xs font-semibold tracking-wider uppercase">AI 國小教師智能共情教練</span>
+      <h1 class="text-3xl font-bold text-slate-900 mt-2">親師心橋樑</h1>
+      <p class="text-slate-500 text-sm mt-1">智慧解析家長訊息，快速生成多維度量化儀表板與高情商回覆草稿</p>
+    </header>
+
+    <div class="mb-6 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">學生年級</label>
+          <select id="gradeSelect" class="w-full rounded-lg border border-slate-200 p-2.5 text-xs text-slate-700 bg-white focus:ring-2 focus:ring-indigo-500">
+            <option>小學三年級（中年級轉換）</option>
+            <option>小學一年級（幼小銜接）</option>
+            <option>小學二年級</option>
+            <option>小學四年級</option>
+            <option>小學五年級（青春期萌芽）</option>
+            <option>小學六年級（畢業升學）</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">教師角色</label>
+          <select id="roleSelect" class="w-full rounded-lg border border-slate-200 p-2.5 text-xs text-slate-700 bg-white focus:ring-2 focus:ring-indigo-500">
+            <option>班級導師（最全面親師關係）</option>
+            <option>科任老師（英語/自然/體育）</option>
+            <option>學務/輔導行政人員</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">過往親師默契</label>
+          <select id="relationSelect" class="w-full rounded-lg border border-slate-200 p-2.5 text-xs text-slate-700 bg-white focus:ring-2 focus:ring-indigo-500">
+            <option>平時互動一般正常</option>
+            <option>親師默契良好，溝通順暢</option>
+            <option>開學初或剛轉學，初次接觸</option>
+            <option>曾有溝通摩擦，家長警戒心高</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-2">請輸入或貼上家長訊息：</label>
+        <textarea id="msgInput" rows="4" class="w-full rounded-xl border border-slate-200 p-4 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-slate-700 text-sm" placeholder="例如：老師不好意思，我看孩子昨天聯絡簿好像心情不太好，是不是在學校發生什麼事情了？我很擔心..."></textarea>
+      </div>
+      
+      <div class="flex gap-2">
+        <button onclick="loadSample()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg text-xs font-medium transition">載入範例情境</button>
+        <button onclick="analyze()" class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold shadow-lg shadow-indigo-100 transition flex items-center justify-center gap-2">
+          ✨ 一鍵智能深度解析
+        </button>
+      </div>
+    </div>
+
+    <div id="resultArea" class="hidden space-y-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="metricsBox"></div>
+      <div>
+        <h3 class="text-lg font-bold text-slate-900 mb-3">💬 推薦回覆草稿</h3>
+        <div id="draftsBox" class="space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function loadSample() {
+      document.getElementById('msgInput').value = "老師您好，昨天孩子回家一直在哭，說英文考卷分數比想像低，他覺得自己很笨，我們看了也很心疼，想請問老師這部分該怎麼輔導？";
+    }
+
+    function analyze() {
+      const text = document.getElementById('msgInput').value;
+      if (!text.trim()) { alert('請先輸入家長訊息！'); return; }
+
+      // 模擬前端智慧分析引擎
+      let empathyScore = 85;
+      let urgency = '中等';
+      if (text.includes('生氣') || text.includes('為什麼') || text.includes('不合理') || text.includes('哭')) {
+        empathyScore = 68;
+        urgency = '高';
+      } else if (text.includes('謝謝') || text.includes('麻煩')) {
+        empathyScore = 92;
+        urgency = '低';
+      }
+
+      // 顯示量化儀表板
+      const metricsBox = document.getElementById('metricsBox');
+      metricsBox.innerHTML = `
+        <div class="bg-indigo-50/60 p-4 rounded-xl border border-indigo-100 text-center">
+          <div class="text-xs text-indigo-500 font-medium">同理心指數</div>
+          <div class="text-2xl font-black text-indigo-700 mt-1">${empathyScore} 分</div>
+        </div>
+        <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-100 text-center">
+          <div class="text-xs text-amber-600 font-medium">家長焦慮急迫度</div>
+          <div class="text-xl font-black text-amber-700 mt-1">${urgency}</div>
+        </div>
+        <div class="bg-emerald-50/60 p-4 rounded-xl border border-emerald-100 text-center">
+          <div class="text-xs text-emerald-600 font-medium">情緒基調</div>
+          <div class="text-sm font-bold text-emerald-700 mt-2">理性溝通中帶有關心</div>
+        </div>
+        <div class="bg-blue-50/60 p-4 rounded-xl border border-blue-100 text-center">
+          <div class="text-xs text-blue-600 font-medium">核心關注點</div>
+          <div class="text-sm font-bold text-blue-700 mt-2">學童學習自信與情緒輔導</div>
+        </div>
+      `;
+
+      // 產生 4 款不同風格的回覆草稿
+      const drafts = [
+        {
+          title: '溫暖共情版',
+          content: `媽媽/爸爸您好，非常謝謝您抽空傳訊息跟老師分享孩子的狀況。看到孩子因為考試結果難過，我們看了也很心疼。這階段的孩子對自我要求較高，請放心，老師在學校會特別給予鼓勵，建立他的信心...`
+        },
+        {
+          title: '專業客觀版',
+          content: `您好，感謝您的來信。針對這次測驗結果，老師觀察到孩子在課堂上其實表現很認真，這次主要是部分題型觀念需要再釐清。我們已經幫孩子做好了錯題訂正與觀念補充，請不用太擔心。`
+        },
+        {
+          title: '行動導向/約訪版',
+          content: `您好，謝謝您的關心與信任。電話或文字中比較難完整描述細節，不知這週五放學後是否有空撥冗聊聊，我們一起討論如何陪伴孩子調適心情與學習方式？`
+        },
+        {
+          title: '短版安心回覆',
+          content: `收到您的訊息囉！請放心，老師這幾天會特別在學校多給他一個大擁抱和鼓勵，幫他找回自信，有任何進展隨時跟您同步，謝謝您的提醒！`
+        }
+      ];
+
+      const draftsBox = document.getElementById('draftsBox');
+      draftsBox.innerHTML = drafts.map(d => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 transition relative group">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md">${d.title}</span>
+            <button onclick="navigator.clipboard.writeText(\`${d.content}\`); alert('已複製草稿！');" class="text-xs text-indigo-600 hover:text-indigo-800 font-medium">複製內容</button>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">${d.content}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('resultArea').classList.remove('hidden');
+    }
+  </script>
+</body>
 </html>
