@@ -31,12 +31,10 @@
         </p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" onclick="fillDemoScenario()"
-          class="px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
+        <button type="button" onclick="fillDemoScenario()" class="px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
           填入示範情境
         </button>
-        <button type="button" onclick="resetAll()"
-          class="px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-600 transition">
+        <button type="button" onclick="resetAll()" class="px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-600 transition">
           全部清空
         </button>
       </div>
@@ -49,23 +47,20 @@
           <label for="hfToken" class="block text-xs font-semibold text-slate-700 mb-1">
             Hugging Face Token（選填；留空自動啟用本地模擬分析）
           </label>
-          <input id="hfToken" type="password" placeholder="hf_xxxxxxxxxxxxxxxxxxxxxxxx"
-            class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="hfToken" type="password" placeholder="hf_xxxxxxxxxxxxxxxxxxxxxxxx" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <div class="md:col-span-5">
           <label for="modelSelect" class="block text-xs font-semibold text-slate-700 mb-1">
             推論模型（上傳圖片時建議使用 VLM 視覺模型）
           </label>
-          <select id="modelSelect"
-            class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <select id="modelSelect" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
             <option value="Qwen/Qwen2.5-VL-72B-Instruct" data-vision="true">Qwen/Qwen2.5-VL-72B-Instruct（支援圖片＋文字，推薦）</option>
             <option value="Qwen/Qwen2.5-VL-7B-Instruct" data-vision="true">Qwen/Qwen2.5-VL-7B-Instruct（輕量視覺模型，支援圖片＋文字）</option>
             <option value="Qwen/Qwen3-32B" data-vision="false">Qwen/Qwen3-32B（純文字推理模型）</option>
           </select>
         </div>
         <div class="md:col-span-2">
-          <button type="button" onclick="toggleTokenHelp()"
-            class="w-full px-3 py-2 text-xs font-medium rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          <button type="button" onclick="toggleTokenHelp()" class="w-full px-3 py-2 text-xs font-medium rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
             使用說明與備援
           </button>
         </div>
@@ -89,18 +84,14 @@
 
         <!-- 多模態工具列 -->
         <div class="flex flex-wrap items-center gap-2">
-          <label for="imageInput"
-            class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">
+          <label for="imageInput" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">
             <span>📷 上傳照片 / 截圖</span>
             <input id="imageInput" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
           </label>
-
-          <button id="voiceBtn" type="button" onclick="toggleVoiceInput()"
-            class="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
+          <button id="voiceBtn" type="button" onclick="toggleVoiceInput()" class="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
             <span id="voiceDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
             <span id="voiceBtnText">🎙️ 語音口述輸入</span>
           </button>
-
           <span class="text-xs text-slate-400">支援 Ctrl+V 貼上截圖</span>
         </div>
 
@@ -108,13 +99,11 @@
         <div id="imagePreviewContainer" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-3">
           <div class="flex items-center justify-between mb-2">
             <span id="imageMetaText" class="text-xs font-medium text-slate-600">已載入圖片</span>
-            <button type="button" onclick="clearImage()"
-              class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-white hover:bg-slate-900 transition">
+            <button type="button" onclick="clearImage()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-white hover:bg-slate-900 transition">
               ✕ 移除圖片
             </button>
           </div>
-          <img id="imagePreview" src="" alt="上傳圖片預覽"
-            class="max-h-56 w-full object-contain rounded-lg bg-white border border-slate-200" />
+          <img id="imagePreview" src="" alt="上傳圖片預覽" class="max-h-56 w-full object-contain rounded-lg bg-white border border-slate-200" />
           <p id="visionAutoSwitchNotice" class="hidden mt-2 text-xs text-indigo-700 bg-indigo-50 px-2.5 py-1.5 rounded-lg">
             已自動切換為支援視覺的模型（Qwen2.5-VL）以辨識圖片文字與情境。
           </p>
@@ -127,11 +116,10 @@
         </div>
 
         <!-- 情境設定列 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label for="channelSelect" class="block text-xs font-semibold text-slate-600 mb-1">溝通管道</label>
-            <select id="channelSelect"
-              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <select id="channelSelect" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="班級聯絡簿">班級聯絡簿</option>
               <option value="LINE / 通訊軟體">LINE / 通訊軟體</option>
               <option value="電話口述紀錄">電話口述紀錄</option>
@@ -139,9 +127,17 @@
             </select>
           </div>
           <div>
+            <label for="relationSelect" class="block text-xs font-semibold text-slate-600 mb-1">平時親師關係</label>
+            <select id="relationSelect" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="互動良好、信任度高">互動良好、信任度高</option>
+              <option value="一般禮貌、普通互動">一般禮貌、普通互動</option>
+              <option value="較少聯繫、彼此不熟">較少聯繫、彼此不熟</option>
+              <option value="曾有摩擦、關係較敏感">曾有摩擦、關係較敏感</option>
+            </select>
+          </div>
+          <div>
             <label for="toneSelect" class="block text-xs font-semibold text-slate-600 mb-1">期望回覆語氣</label>
-            <select id="toneSelect"
-              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <select id="toneSelect" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="溫和同理且清晰">溫和同理且清晰</option>
               <option value="專業穩重且有界線">專業穩重且有界線</option>
               <option value="簡潔扼要、合作共親">簡潔扼要、合作共親</option>
@@ -159,14 +155,11 @@
               含語音口述轉錄
             </span>
           </div>
-          <textarea id="parentMessage" rows="6"
-            placeholder="請輸入家長訊息、貼上聯絡簿文字，或點擊「語音口述輸入」直接說出情境；也可只上傳圖片讓 AI 辨識圖中文字..."
-            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed"></textarea>
+          <textarea id="parentMessage" rows="6" placeholder="請輸入家長訊息、貼上聯絡簿文字，或點擊「語音口述輸入」直接說出情境；也可只上傳圖片讓 AI 辨識圖中文字..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed"></textarea>
         </div>
 
         <!-- 送出按鈕 -->
-        <button id="analyzeBtn" type="button" onclick="analyzeMultimodal()"
-          class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-400 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+        <button id="analyzeBtn" type="button" onclick="analyzeMultimodal()" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-400 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
           <span id="analyzeBtnText">🔍 開始多模態解析與生成回覆</span>
         </button>
       </section>
@@ -210,14 +203,11 @@
         <div class="flex-1 flex flex-col gap-2">
           <div class="flex items-center justify-between">
             <label for="replyDraft" class="text-xs font-bold text-slate-700">建議回覆草稿（可自由編修）</label>
-            <button type="button" onclick="copyReplyDraft()"
-              class="text-xs px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium transition">
+            <button type="button" onclick="copyReplyDraft()" class="text-xs px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium transition">
               📋 複製草稿
             </button>
           </div>
-          <textarea id="replyDraft" rows="7"
-            placeholder="回覆草稿將顯示於此..."
-            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed"></textarea>
+          <textarea id="replyDraft" rows="7" placeholder="回覆草稿將顯示於此..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed"></textarea>
           <div id="toneCheckBox" class="rounded-xl bg-emerald-50/80 border border-emerald-200 px-3.5 py-2.5 text-xs text-emerald-900 leading-relaxed">
             <strong>語氣自我檢核：</strong>分析完成後將顯示共情確認、事實說明與後續行動邀約的檢核建議。
           </div>
@@ -313,7 +303,6 @@
         alert('您的瀏覽器目前不支援 Web Speech API 即時語音辨識，建議使用最新版 Chrome 或 Edge。');
         return;
       }
-
       if (!recognition) {
         recognition = new SpeechRecognition();
         recognition.lang = 'zh-TW';
@@ -324,7 +313,6 @@
         recognition.onstart = () => {
           baseText = document.getElementById('parentMessage').value.trim();
         };
-
         recognition.onresult = (event) => {
           let interimOrFinal = '';
           for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -336,18 +324,15 @@
           document.getElementById('voiceTagBadge').classList.remove('hidden');
           updateInputModeBadge();
         };
-
         recognition.onerror = (event) => {
           console.error('SpeechRecognition error:', event.error);
           stopVoiceInput();
         };
-
         recognition.onend = () => {
           isRecording = false;
           setVoiceRecordingUI(false);
         };
       }
-
       isRecording = true;
       setVoiceRecordingUI(true);
       try {
@@ -384,15 +369,18 @@
 
     function buildSystemPrompt() {
       const channel = document.getElementById('channelSelect').value;
+      const relation = document.getElementById('relationSelect').value;
       const tone = document.getElementById('toneSelect').value;
-      return `你是一位資深且溫暖的國小教師與親師溝通顧問，擅長協助老師處理「${channel}」情境，並以「${tone}」的語氣撰寫回覆。
+
+      return `你是一位資深且溫暖的國小教師與親師溝通顧問，擅長協助老師處理「${channel}」情境。
+目前老師與該家長的平時關係為「${relation}」，請考量這層關係背景，並以「${tone}」的語氣撰寫回覆。
 請嚴格以 JSON 格式輸出（不要加 markdown 程式碼圍欄以外的多餘說明），欄位包含：
 1. "emotion_tension": 字串（例如：中等焦慮／求證心切）
 2. "urgency_level": 字串（例如：中高急迫／建議當日回覆）
 3. "empathy_score": 字串（例如：88 / 100）
 4. "clues_summary": 字串（說明圖片文字或語音轉錄重點、家長潛在擔憂與核心需求）
 5. "reply_draft": 字串（可直接參考修改的親師回覆草稿，包含共情、事實釐清與後續合作步驟）
-6. "tone_self_check": 字串（列出 3 點語氣自我檢核提醒）`;
+6. "tone_self_check": 字串（列出 3 點語氣自我檢核提醒，需針對「${relation}」給出對應拿捏建議）`;
     }
 
     async function analyzeMultimodal() {
@@ -493,10 +481,12 @@
 
     function buildLocalFallbackAnalysis(textInput) {
       const channel = document.getElementById('channelSelect').value;
+      const relation = document.getElementById('relationSelect').value;
       const tone = document.getElementById('toneSelect').value;
       const hasImg = Boolean(uploadedImageDataUrl);
       const hasVoice = usedVoiceInput;
 
+      const isSensitiveRelation = relation.includes('敏感') || relation.includes('不熟');
       const highTensionKeywords = ['生氣', '不公平', '為什麼', '投訴', '怎麼會', '很失望', '一直', '欺負', '退步'];
       const isHighTension = highTensionKeywords.some((k) => textInput.includes(k));
 
@@ -508,26 +498,25 @@
         clueSegments.push(`🎙️ 語音口述線索：此內容含語音轉錄口述，可能濃縮了家長來電時的語氣起伏與重點擔憂，建議回覆時先確認細節是否與家長原意一致。`);
       }
       if (textInput) {
-        clueSegments.push(`📝 文字重點：家長透過「${channel}」表達對孩子學習或相處狀況的關注，核心訴求在於「被理解」與「明確的後續做法」。`);
+        clueSegments.push(`📝 文字重點：家長透過「${channel}」表達對孩子學習或相處狀況的關注（平時關係：${relation}），核心訴求在於「被理解」與「明確的後續做法」。`);
       }
       if (!clueSegments.length) {
         clueSegments.push('已載入多模態輸入，建議核對圖片細節與孩子在班上的實際表現。');
       }
 
-      const replyDraft =
-`您好，謝謝您透過${channel}與我分享您的想法與關心！
-
-我非常理解您看到這件事時的心情。孩子在學校的學習與人際互動，我一直都很放在心上；針對您提到的狀況，我今天也會再多留意孩子在課堂與下課時的實際表現，並把觀察到的具體細節跟您說明。
-
-期待我們一起用「${tone}」的方式陪伴孩子穩定進步，若方便的話，我們再約個簡短時間聊聊，謝謝您的支持與合作！`;
+      const replyDraft = isSensitiveRelation
+        ? `您好，謝謝您透過${channel}與我反映這件事，我非常重視孩子的在校狀況與您的感受。針對您提到的情形，我今天會向相關同學與課堂紀錄做完整了解與客觀核對，確認細節後再向您具體說明處理方式。我們一起以孩子的穩定學習為優先，若有需要也可以約時間進一步溝通，謝謝您的體諒與配合。`
+        : `您好，謝謝您透過${channel}與我分享您的想法與關心！我非常理解您看到這件事時的心情。孩子在學校的學習與人際互動，我一直都很放在心上；針對您提到的狀況，我今天也會再多留意孩子在課堂與下課時的實際表現，並把觀察到的具體細節跟您說明。期待我們一起用「${tone}」的方式陪伴孩子穩定進步，若方便的話，我們再約個簡短時間聊聊，謝謝您的支持與合作！`;
 
       return {
         emotion_tension: isHighTension ? '偏高焦慮／防衛性強' : '中等關切／尋求確認',
-        urgency_level: isHighTension ? '高急迫（建議 2 小時內回覆）' : '中急迫（建議當日下班前回覆）',
+        urgency_level: isHighTension || isSensitiveRelation ? '高急迫（建議 2 小時內回覆）' : '中急迫（建議當日下班前回覆）',
         empathy_score: isHighTension ? '92 / 100' : '89 / 100',
         clues_summary: clueSegments.join('\n\n'),
         reply_draft: replyDraft,
-        tone_self_check: '1. 開頭先接住情緒與感謝提醒，不急著辯解；2. 說明老師會進行客觀觀察與核對；3. 以合作夥伴視角提出下一步聯繫方式。'
+        tone_self_check: isSensitiveRelation
+          ? '1. 考量平時關係較敏感或不熟，用詞保持客觀中性、不帶情緒字眼；2. 先陳述已掌握的事實，避免過度承諾；3. 留下文字紀錄以維持專業邊界。'
+          : '1. 開頭先接住情緒與感謝提醒，不急著辯解；2. 說明老師會進行客觀觀察與核對；3. 以合作夥伴視角提出下一步聯繫方式。'
       };
     }
 
@@ -535,14 +524,15 @@
       document.getElementById('metricEmotion').textContent = res.emotion_tension || '中等關切';
       document.getElementById('metricUrgency').textContent = res.urgency_level || '建議當日回覆';
       document.getElementById('metricEmpathy').textContent = res.empathy_score || '88 / 100';
+
       document.getElementById('extractedClues').innerHTML = (res.clues_summary || '')
         .split('\n')
         .filter(Boolean)
         .map((line) => `<p>${escapeHtml(line)}</p>`)
         .join('');
+
       document.getElementById('replyDraft').value = res.reply_draft || '';
-      document.getElementById('toneCheckBox').innerHTML =
-        `<strong>語氣自我檢核：</strong>${escapeHtml(res.tone_self_check || '')}`;
+      document.getElementById('toneCheckBox').innerHTML = `<strong>語氣自我檢核：</strong>${escapeHtml(res.tone_self_check || '')}`;
 
       const badge = document.getElementById('engineBadge');
       badge.textContent = engineLabel;
@@ -572,9 +562,9 @@
 
     function fillDemoScenario() {
       document.getElementById('channelSelect').value = 'LINE / 通訊軟體';
+      document.getElementById('relationSelect').value = '一般禮貌、普通互動';
       document.getElementById('toneSelect').value = '溫和同理且清晰';
-      document.getElementById('parentMessage').value =
-        '老師您好，昨天孩子回家一直說分組報告沒有人跟他一起討論，他覺得很委屈不想上學。想請問老師目前分組狀況是怎麼安排的？';
+      document.getElementById('parentMessage').value = '老師您好，昨天孩子回家一直說分組報告沒有人跟他一起討論，他覺得很委屈不想上學。想請問老師目前分組狀況是怎麼安排的？';
       usedVoiceInput = true;
       document.getElementById('voiceTagBadge').classList.remove('hidden');
       updateInputModeBadge();
@@ -589,16 +579,7 @@
       document.getElementById('metricEmotion').textContent = '—';
       document.getElementById('metricUrgency').textContent = '—';
       document.getElementById('metricEmpathy').textContent = '—';
-      document.getElementById('extractedClues').textContent =
-        '尚未進行分析。上傳圖片、使用語音輸入或輸入文字後，點擊「開始多模態解析與生成回覆」。';
+      document.getElementById('extractedClues').textContent = '尚未進行分析。上傳圖片、使用語音輸入或輸入文字後，點擊「開始多模態解析與生成回覆」。';
       document.getElementById('replyDraft').value = '';
-      document.getElementById('toneCheckBox').innerHTML =
-        '<strong>語氣自我檢核：</strong>分析完成後將顯示共情確認、事實說明與後續行動邀約的檢核建議。';
-      document.getElementById('engineBadge').textContent = '尚未分析';
-      document.getElementById('engineBadge').className =
-        'text-xs px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-medium';
-      updateInputModeBadge();
-    }
-  </script>
-</body>
-</html>
+      document.getElementById('toneCheckBox').innerHTML = '<strong>語氣自我檢核：</strong>分析完成後將顯示共情確認、事實說明與後續行動邀約的檢核建議。';
+      document.getElementById('engineBadge').textContent = '尚未分析
